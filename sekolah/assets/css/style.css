@@ -1,0 +1,1293 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0a0a15;
+    color: #e0e0e0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* Background Animasi Gradien yang Lebih Dramatis */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 80%, rgba(0, 210, 255, 0.15) 0%, rgba(58, 71, 213, 0.1) 25%, rgba(129, 23, 222, 0.1) 50%, rgba(15, 15, 30, 0.05) 100%);
+    animation: gradientShift 20s ease infinite;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(129, 23, 222, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(58, 71, 213, 0.03) 0%, transparent 50%);
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Header Styles dengan Logo Lebih Besar */
+header {
+    background: linear-gradient(135deg, rgba(15, 15, 30, 0.95) 0%, rgba(30, 30, 60, 0.9) 100%);
+    backdrop-filter: blur(15px);
+    color: white;
+    padding: 25px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 210, 255, 0.1);
+    border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+/* Logo di header dengan teks yang jelas */
+.logo::before {
+    content: "";
+    width: 70px;
+    height: 70px;
+    background-image: url('../images/logosmkn5.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    -webkit-text-fill-color: initial;
+    filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.7));
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.7));
+    }
+    to {
+        filter: drop-shadow(0 0 25px rgba(0, 210, 255, 0.9));
+    }
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: #b0b0b0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    padding: 8px 0;
+    font-size: 16px;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    transition: width 0.3s;
+}
+
+nav ul li a:hover {
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Enhanced Auth Form Styles dengan Logo JAUH LEBIH BESAR */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.auth-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.auth-shapes {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, #00d2ff, #3a47d5);
+    top: -150px;
+    left: -150px;
+    animation: float-shape 20s ease-in-out infinite;
+}
+
+.shape-2 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(45deg, #8117de, #f093fb);
+    bottom: -120px;
+    right: -120px;
+    animation: float-shape 25s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #00d2ff, #2ed573);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float-shape 30s ease-in-out infinite;
+}
+
+@keyframes float-shape {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(50px, -50px) rotate(120deg);
+    }
+    66% {
+        transform: translate(-30px, 30px) rotate(240deg);
+    }
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 10;
+    margin: 0 auto;
+}
+
+.auth-form {
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    backdrop-filter: blur(25px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 80px rgba(0, 210, 255, 0.15);
+    width: 100%;
+    animation: fadeInUp 0.8s ease-out;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.auth-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    background-size: 200% 100%;
+    animation: gradientMove 4s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 20;
+}
+
+/* Logo yang JAUH LEBIH BESAR dengan TEKS yang JELAS */
+.auth-logo-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    display: block;
+    z-index: 15;
+}
+
+.auth-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 6px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(90deg, #00d2ff, #3a47d5, #8117de) border-box;
+    box-shadow: 
+        0 0 30px rgba(0, 210, 255, 0.5),
+        0 10px 40px rgba(0, 210, 255, 0.3),
+        0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: logoFloat 6s ease-in-out infinite, logoPulse 4s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 15;
+}
+
+/* Teks overlay untuk memastikan "SMKN 5" terlihat jelas */
+.auth-logo-text {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+    z-index: 16;
+    white-space: nowrap;
+}
+
+/* Efek cahaya di belakang logo */
+.auth-logo::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: logoGlowBg 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes logoPulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes logoGlowBg {
+    from {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+.auth-form h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 32px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    position: relative;
+    z-index: 5;
+}
+
+.auth-header p {
+    color: #b0b0b0;
+    font-size: 18px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 5;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #b0b0b0;
+    font-size: 16px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    color: #b0b0b0;
+    font-size: 20px;
+    z-index: 1;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    font-size: 16px;
+    color: white;
+    transition: all 0.3s;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #00d2ff;
+    outline: none;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 18px;
+    cursor: pointer;
+    color: #b0b0b0;
+    font-size: 20px;
+    z-index: 1;
+    transition: color 0.3s;
+}
+
+.password-toggle:hover {
+    color: #00d2ff;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remember-me label {
+    color: #b0b0b0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.4);
+    margin-top: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 210, 255, 0.6);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #b0b0b0;
+    font-size: 16px;
+}
+
+.auth-footer a {
+    color: #00d2ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+.auth-divider {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.auth-divider span {
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    padding: 0 20px;
+    color: #b0b0b0;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.social-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.social-icon {
+    font-size: 20px;
+}
+
+.google-btn:hover {
+    border-color: #ea4335;
+    box-shadow: 0 8px 20px rgba(234, 67, 53, 0.3);
+}
+
+.microsoft-btn:hover {
+    border-color: #00a4ef;
+    box-shadow: 0 8px 20px rgba(0, 164, 239, 0.3);
+}
+
+/* Dashboard Styles dengan Logo JAUH LEBIH BESAR */
+.dashboard {
+    padding: 50px 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    font-size: 42px;
+    background: linear-gradient(90deg, #fff, #b0b0b0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    font-weight: 700;
+}
+
+.dashboard-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    border-radius: 4px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    padding: 15px 25px;
+    border-radius: 60px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s;
+}
+
+.user-info:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.user-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 3px solid #00d2ff;
+}
+
+.user-info span {
+    font-weight: 600;
+    color: white;
+    font-size: 16px;
+}
+
+/* Logo di Dashboard yang JAUH LEBIH BESAR dengan TEKS JELAS */
+.school-image-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 0 auto 50px;
+    display: block;
+    z-index: 10;
+}
+
+.school-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 30px;
+    border: 8px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(90deg, #00d2ff, #3a47d5, #8117de) border-box;
+    transition: all 0.5s;
+    box-shadow: 
+        0 0 50px rgba(0, 210, 255, 0.4),
+        0 20px 60px rgba(0, 210, 255, 0.3),
+        0 30px 80px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+    animation: schoolImageFloat 8s ease-in-out infinite;
+}
+
+/* Teks overlay untuk logo dashboard */
+.school-image-text {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+    z-index: 11;
+    white-space: nowrap;
+}
+
+/* Efek cahaya di belakang logo dashboard */
+.school-image::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    right: -30px;
+    bottom: -30px;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.2) 0%, transparent 70%);
+    border-radius: 40px;
+    z-index: -1;
+    animation: schoolImageGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes schoolImageFloat {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.02);
+    }
+}
+
+@keyframes schoolImageGlow {
+    from {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.school-image:hover {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow: 
+        0 0 60px rgba(0, 210, 255, 0.5),
+        0 25px 70px rgba(0, 210, 255, 0.4),
+        0 35px 90px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+.card {
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    transition: all 0.4s;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    animation: float 8s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5, #8117de);
+    background-size: 200% 100%;
+    animation: gradientMove 3s ease infinite;
+}
+
+.card:nth-child(even) {
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 210, 255, 0.25);
+    border-color: rgba(0, 210, 255, 0.4);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+}
+
+.card-icon {
+    font-size: 32px;
+    background: linear-gradient(90deg, #00d2ff, #8117de);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-content {
+    color: #b0b0b0;
+    line-height: 1.6;
+}
+
+.card-content h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    background: linear-gradient(90deg, #00d2ff, #8117de);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.table-container {
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    overflow-x: auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.table-container h3 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: white;
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 700;
+}
+
+.table-container h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+table th,
+table td {
+    padding: 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+table th {
+    background: rgba(0, 210, 255, 0.15);
+    color: #00d2ff;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+}
+
+table tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-action {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #00d2ff, #3a47d5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-action::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-action:hover::before {
+    left: 100%;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+}
+
+/* Enhanced Alert Styles */
+.alert {
+    padding: 18px 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    animation: slideIn 0.5s ease-out;
+    border-left: 6px solid;
+    position: relative;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.alert::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-success {
+    background: rgba(46, 213, 115, 0.15);
+    color: #2ed573;
+    border-left-color: #2ed573;
+}
+
+.alert-error {
+    background: rgba(255, 71, 87, 0.15);
+    color: #ff4757;
+    border-left-color: #ff4757;
+}
+
+.alert-info {
+    background: rgba(0, 210, 255, 0.15);
+    color: #00d2ff;
+    border-left-color: #00d2ff;
+}
+
+/* Footer Styles */
+footer {
+    background: linear-gradient(135deg, rgba(15, 15, 30, 0.95) 0%, rgba(30, 30, 60, 0.9) 100%);
+    backdrop-filter: blur(15px);
+    color: #b0b0b0;
+    padding: 40px 0;
+    text-align: center;
+    border-top: 2px solid rgba(0, 210, 255, 0.3);
+    position: relative;
+    width: 100%;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+}
+
+.footer-info {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #888;
+}
+
+/* Tab Styles */
+.tabs {
+    display: flex;
+    margin-bottom: 0;
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    border-radius: 20px 20px 0 0;
+    padding: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    overflow-x: auto;
+    width: 100%;
+}
+
+.tab {
+    padding: 15px 30px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #b0b0b0;
+    border-radius: 15px;
+    transition: all 0.3s;
+    white-space: nowrap;
+    position: relative;
+    font-size: 16px;
+}
+
+.tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #8117de);
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+.tab.active {
+    color: white;
+    background: linear-gradient(90deg, rgba(0, 210, 255, 0.25), rgba(129, 23, 222, 0.25));
+}
+
+.tab.active::after {
+    width: 80%;
+}
+
+.tab:hover {
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 0 0 20px 20px;
+    padding: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top: none;
+    width: 100%;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form Validation */
+.error {
+    color: #ff4757;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.input-error {
+    border-color: #ff4757 !important;
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.4) !important;
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #00d2ff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success Animation */
+.success-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: rgba(46, 213, 115, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: success-pop 0.6s ease-out;
+    box-shadow: 0 15px 35px rgba(46, 213, 115, 0.4);
+}
+
+.success-animation::after {
+    content: '✓';
+    color: white;
+    font-size: 60px;
+    font-weight: bold;
+}
+
+@keyframes success-pop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav {
+        width: 100%;
+        display: none;
+        margin-top: 20px;
+    }
+    
+    nav.active {
+        display: block;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav ul li {
+        margin: 15px 0;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .user-info {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-container {
+        overflow-x: scroll;
+    }
+    
+    .logo::before {
+        width: 60px;
+        height: 60px;
+    }
+    
+    /* Logo di mobile tetap besar dengan teks jelas */
+    .auth-logo-container {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .school-image-container {
+        width: 240px;
+        height: 240px;
+    }
+    
+    .auth-logo-text {
+        font-size: 16px;
+        padding: 6px 16px;
+    }
+    
+    .school-image-text {
+        font-size: 18px;
+        padding: 8px 20px;
+    }
+}
